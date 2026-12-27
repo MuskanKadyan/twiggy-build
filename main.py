@@ -38,4 +38,4 @@ def login(body: dict = Body()):
 def eval_token(profile: dict = Body()):
     return {"token": auth.sign_up(f"eval-{uuid.uuid4()}@test.local", secrets.token_urlsafe(16), profile)}
 
-app.mount("/", mcp_app)   # keep this last
+app.mount("/mcp", mcp_app)  # keep this last
