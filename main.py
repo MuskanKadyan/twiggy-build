@@ -11,7 +11,7 @@ mcp_app = mcp.streamable_http_app()   # serves /mcp
 async def lifespan(app):
     async with mcp.session_manager.run():
         yield
-
+app = FastAPI(lifespan=lifespan)
 @app.get("/")
 async def home():
     return {
