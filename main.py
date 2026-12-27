@@ -12,7 +12,14 @@ async def lifespan(app):
     async with mcp.session_manager.run():
         yield
 
-app = FastAPI(lifespan=lifespan)
+@app.get("/")
+async def home():
+    return {
+        "message": "Welcome to Twiggy Genie! 🍜",
+        "status": "running",
+        "docs": "/docs",
+        "mcp": "/mcp"
+    }
 
 @app.middleware("http")
 async def protect_mcp(request: Request, call_next):
